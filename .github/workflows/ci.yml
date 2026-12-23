@@ -38,6 +38,16 @@ jobs:
           mkdir -p "$(dirname "$tap")"
           cp -R "$PWD" "$tap"
           brew trust umpty/tap
+          for version in 0.1.0 0.2.0; do
+            dir="wave-lab-v$version-any"; mkdir "$dir"
+            printf '#!/bin/sh\necho wave-lab %s\n' "$version" > "$dir/wave-lab"; chmod +x "$dir/wave-lab"; echo x > "$dir/README.md"
+            tar -czf "$dir.tar.gz" "$dir"
+            sum=$(shasum -a 256 "$dir.tar.gz" | cut -d ' ' -f 1)
+            printf 'class WaveLab < Formula\n  desc "Edits audio"\n  homepage "https://github.com/umpty/wave-lab"\n  url "file://%s/%s.tar.gz"\n  version "%s"\n  sha256 "%s"\n  license "MIT"\n\n  def install\n    bin.install Dir["*"].select { |file| File.file?(file) && File.executable?(file) }\n  end\n\n  test do\n    system bin/"wave-lab", "--version"\n  end\nend\n' "$PWD" "$dir" "$version" "$sum" > "$tap/Formula/wave-lab.rb"
+            if [ "$version" = 0.1.0 ]; then brew install umpty/tap/wave-lab; else brew upgrade wave-lab; fi
+            brew test umpty/tap/wave-lab
+            wave-lab
+          done
           for formula in Formula/*.rb; do
             if [ -f "$formula" ]; then
               name=$(basename "$formula" .rb)
