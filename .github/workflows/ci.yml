@@ -1,0 +1,59 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "47 5 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  repo:
+    uses: umpty/.github/.github/workflows/repo.yml@main
+    with:
+      project: false
+  formulas:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          if [ -d /home/linuxbrew/.linuxbrew/bin ]; then
+            export PATH="/home/linuxbrew/.linuxbrew/bin:$PATH"
+          fi
+          tap="$(brew --repository)/Library/Taps/umpty/homebrew-tap"
+          mkdir -p "$(dirname "$tap")"
+          cp -R "$PWD" "$tap"
+          brew trust umpty/tap
+          for formula in Formula/*.rb; do
+            if [ -f "$formula" ]; then
+              name=$(basename "$formula" .rb)
+              brew install "umpty/tap/$name"
+              brew test "umpty/tap/$name"
+            fi
+          done
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+  gate:
+    if: ${{ always() }}
+    needs: [repo, formulas]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: test "$REPO" = success && test "$FORMULAS" = success
+        env:
+          REPO: ${{ needs.repo.result }}
+          FORMULAS: ${{ needs.formulas.result }}
