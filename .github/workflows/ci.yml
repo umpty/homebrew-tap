@@ -29,8 +29,14 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 2
           persist-credentials: false
       - run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            formulas=$(git diff --name-only --diff-filter=d HEAD^ -- 'Formula/*.rb')
+          else
+            formulas=$(git ls-files 'Formula/*.rb')
+          fi
           if [ -d /home/linuxbrew/.linuxbrew/bin ]; then
             export PATH="/home/linuxbrew/.linuxbrew/bin:$PATH"
           fi
@@ -38,12 +44,10 @@ jobs:
           mkdir -p "$(dirname "$tap")"
           cp -R "$PWD" "$tap"
           brew trust umpty/tap
-          for formula in Formula/*.rb; do
-            if [ -f "$formula" ]; then
-              name=$(basename "$formula" .rb)
-              brew install "umpty/tap/$name"
-              brew test "umpty/tap/$name"
-            fi
+          for formula in $formulas; do
+            name=$(basename "$formula" .rb)
+            brew install "umpty/tap/$name"
+            brew test "umpty/tap/$name"
           done
         env:
           HOMEBREW_NO_AUTO_UPDATE: "1"
