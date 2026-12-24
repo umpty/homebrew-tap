@@ -1,29 +1,29 @@
 class Canary < Formula
   desc "Reports its version and system, to prove that umpty programs install and update"
   homepage "https://github.com/umpty/canary"
-  version "0.1.3"
+  version "0.1.4"
   license "MIT"
   version_scheme 1
 
   on_macos do
     on_arm do
-      url "https://github.com/umpty/canary/releases/download/v0.1.3/canary-v0.1.3-macos-aarch64.tar.gz"
-      sha256 "285af0cdb1424d2f9848d348ec92fc68269c31e8d64f04f87284df7c060d197d"
+      url "https://github.com/umpty/canary/releases/download/v0.1.4/canary-v0.1.4-macos-aarch64.tar.gz"
+      sha256 "1fbd40d3db08223743e06613a2291b497fd56556bfff2350a204177e60c65948"
     end
     on_intel do
-      url "https://github.com/umpty/canary/releases/download/v0.1.3/canary-v0.1.3-macos-x86_64.tar.gz"
-      sha256 "d19b009fe1a823162259fb8d923167eedb500d19387b0fa69c68a6253b8aebcc"
+      url "https://github.com/umpty/canary/releases/download/v0.1.4/canary-v0.1.4-macos-x86_64.tar.gz"
+      sha256 "41a385fba9f3294abdb6cf7a370de08b01982791153e12f9cf757d3af03c427d"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/umpty/canary/releases/download/v0.1.3/canary-v0.1.3-linux-aarch64.tar.gz"
-      sha256 "881256fbd931d3c712476bd83d919c91fe0a949dcea24154bc536922dd55e9d7"
+      url "https://github.com/umpty/canary/releases/download/v0.1.4/canary-v0.1.4-linux-aarch64.tar.gz"
+      sha256 "2eb335824eb172d7483d2cf781f1d8b05a3cfecd2c575b05cab99a98cd29c3bb"
     end
     on_intel do
-      url "https://github.com/umpty/canary/releases/download/v0.1.3/canary-v0.1.3-linux-x86_64.tar.gz"
-      sha256 "4f9ee10da515828d668ff506ff7b2621046ae7961085518664ed664eb2ce3ec9"
+      url "https://github.com/umpty/canary/releases/download/v0.1.4/canary-v0.1.4-linux-x86_64.tar.gz"
+      sha256 "04aab60a2bd81ecc8c58a7d7ec51f39dd9b3920b5e6e6acbc12e3dfe23e6ec05"
     end
   end
 
