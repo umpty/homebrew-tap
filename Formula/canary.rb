@@ -5,23 +5,23 @@ class Canary < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/umpty/canary/releases/download/v0.1.0/canary-v0.1.0-macos-aarch64.tar.gz"
-      sha256 "d4eabad010bdbac69750b88977ffe24418f499135c6335a61a182e3c2486a339"
+      url "https://github.com/umpty/canary/releases/download/v0.1.1/canary-v0.1.1-macos-aarch64.tar.gz"
+      sha256 "ad5ac842e9ffb9e990250f5f8e3cf1254c708bb44cb9d0a42e002fe0c1d3713c"
     end
     on_intel do
-      url "https://github.com/umpty/canary/releases/download/v0.1.0/canary-v0.1.0-macos-x86_64.tar.gz"
-      sha256 "6f53b7efa8ad2826b7798951390ba3a5407663f551b91605e8eb9880d42f5383"
+      url "https://github.com/umpty/canary/releases/download/v0.1.1/canary-v0.1.1-macos-x86_64.tar.gz"
+      sha256 "856ce2ee132108ea02ef15e87100cb54445ae1547155ef89c7e7496497c8ad6b"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/umpty/canary/releases/download/v0.1.0/canary-v0.1.0-linux-aarch64.tar.gz"
-      sha256 "674d1aa8da242e96edbdc141c37d702d598cca4a516320d44b572936a791e6bc"
+      url "https://github.com/umpty/canary/releases/download/v0.1.1/canary-v0.1.1-linux-aarch64.tar.gz"
+      sha256 "6cf1bb381b70884340c0d43b514af68d36ebc3da0b9a877423b491e9177bab04"
     end
     on_intel do
-      url "https://github.com/umpty/canary/releases/download/v0.1.0/canary-v0.1.0-linux-x86_64.tar.gz"
-      sha256 "557f38392160d4a70353f3557daff81a4d35dc16d5c07024e0a0791266de90b0"
+      url "https://github.com/umpty/canary/releases/download/v0.1.1/canary-v0.1.1-linux-x86_64.tar.gz"
+      sha256 "3832f4cb92091091b8eba4570cb65aaac1919df846d78fc93f05473474e4e25d"
     end
   end
 
