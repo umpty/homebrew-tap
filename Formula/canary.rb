@@ -1,7 +1,9 @@
 class Canary < Formula
   desc "Reports its version and system, to prove that umpty programs install and update"
   homepage "https://github.com/umpty/canary"
+  version "0.1.3"
   license "MIT"
+  version_scheme 1
 
   on_macos do
     on_arm do
@@ -27,6 +29,7 @@ class Canary < Formula
 
   def install
     bin.install Dir["*"].select { |file| File.file?(file) && File.executable?(file) }
+    prefix.install "NOTICES" if File.exist?("NOTICES")
   end
 
   test do
