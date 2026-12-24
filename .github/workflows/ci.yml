@@ -45,11 +45,16 @@ jobs:
           cp -R "$PWD" "$tap"
           brew trust umpty/tap
           for formula in $formulas; do
+            if grep -q "depends_on :$OTHER\$" "$formula"; then
+              echo "$formula is for another system"
+              continue
+            fi
             name=$(basename "$formula" .rb)
             brew install "umpty/tap/$name"
             brew test "umpty/tap/$name"
           done
         env:
+          OTHER: ${{ runner.os == 'macOS' && 'linux' || 'macos' }}
           HOMEBREW_NO_AUTO_UPDATE: "1"
   gate:
     if: ${{ always() }}
