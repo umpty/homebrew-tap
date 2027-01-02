@@ -5,6 +5,12 @@ class Clockslip < Formula
   license "MIT"
   version_scheme 1
 
+  bottle do
+    root_url "https://github.com/umpty/homebrew-tap/releases/download/clockslip-0.1.0"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur: "d2d577d6aac6a9ab67349db92ca2e8bfa37d0c7aed4214d5aec8b2eac5d5b77b"
+    sha256 cellar: :any_skip_relocation, big_sur: "eb07698748eddb5035387b59c4fdd2ebd884a6ab60d61d83824be942ff07b0e5"
+  end
+
   on_macos do
     on_arm do
       url "https://github.com/umpty/clockslip/releases/download/v0.1.0/clockslip-v0.1.0-macos-aarch64.tar.gz"

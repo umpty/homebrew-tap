@@ -5,6 +5,12 @@ class Hardfold < Formula
   license "MIT"
   version_scheme 1
 
+  bottle do
+    root_url "https://github.com/umpty/homebrew-tap/releases/download/hardfold-0.1.0"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur: "83270901c3663a646ab0310695678c8265a5b2cbf6cfae0876e58b0ba2aab44a"
+    sha256 cellar: :any_skip_relocation, big_sur: "0bbda55d1c62289f5f181a48c37f3bed05bc56983739d029eee9c52353702b40"
+  end
+
   on_macos do
     on_arm do
       url "https://github.com/umpty/hardfold/releases/download/v0.1.0/hardfold-v0.1.0-macos-aarch64.tar.gz"

@@ -5,6 +5,12 @@ class Envstray < Formula
   license "MIT"
   version_scheme 1
 
+  bottle do
+    root_url "https://github.com/umpty/homebrew-tap/releases/download/envstray-0.1.0"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur: "0d5893809e16600ef0cf5d704f87f3d6fe62adcaa148a6ebb75bd9365421d42f"
+    sha256 cellar: :any_skip_relocation, big_sur: "5c850c9d0338aecfd86f70d5cd607b29a637d1a507f517bbb4b147d31c19c5cc"
+  end
+
   on_macos do
     on_arm do
       url "https://github.com/umpty/envstray/releases/download/v0.1.0/envstray-v0.1.0-macos-aarch64.tar.gz"

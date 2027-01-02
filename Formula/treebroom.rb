@@ -5,6 +5,12 @@ class Treebroom < Formula
   license "MIT"
   version_scheme 1
 
+  bottle do
+    root_url "https://github.com/umpty/homebrew-tap/releases/download/treebroom-0.1.0"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur: "06431d6b520aeb59e839d906793605f54e567e22eef6fe1e799f22d91193e0ab"
+    sha256 cellar: :any_skip_relocation, big_sur: "219111073acb33a4b220b02a0e5d1b39b456985a0cee03874df568e7ae5a61de"
+  end
+
   on_macos do
     on_arm do
       url "https://github.com/umpty/treebroom/releases/download/v0.1.0/treebroom-v0.1.0-macos-aarch64.tar.gz"

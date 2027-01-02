@@ -5,6 +5,12 @@ class Volumeback < Formula
   license "MIT"
   version_scheme 1
 
+  bottle do
+    root_url "https://github.com/umpty/homebrew-tap/releases/download/volumeback-0.1.0"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur: "939d004b8c87c96f974872b16fae03677eb17d83380a195ca8bca2425b920c86"
+    sha256 cellar: :any_skip_relocation, big_sur: "4bdbb0154455f4fab17da1405765198c5d77303b8dcdbe2e4c24413adf5c678b"
+  end
+
   on_macos do
     on_arm do
       url "https://github.com/umpty/volumeback/releases/download/v0.1.0/volumeback-v0.1.0-macos-aarch64.tar.gz"

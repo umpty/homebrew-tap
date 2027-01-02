@@ -5,7 +5,15 @@ class Redirproof < Formula
   license "MIT"
   version_scheme 1
 
+  bottle do
+    root_url "https://github.com/umpty/homebrew-tap/releases/download/redirproof-0.1.0"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur: "048025e1ece24dfc48a908bf79534f70e778c36f763ecfb265ad865dd5d6d74d"
+    sha256 cellar: :any_skip_relocation, big_sur: "1deb9c0a9d37e3f9bedbb0c8fcadd5e0ab5d45fb7b8e4cae0ce744241bc39281"
+  end
+
   on_macos do
+    depends_on macos: :ventura
+
     on_arm do
       url "https://github.com/umpty/redirproof/releases/download/v0.1.0/redirproof-v0.1.0-macos-aarch64.tar.gz"
       sha256 "900f072241bc42ff85d6010040ba04ea7b1ded9d4e3b873464b7a96c96c7144d"

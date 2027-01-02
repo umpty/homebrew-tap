@@ -5,6 +5,12 @@ class Fileguard < Formula
   license "MIT"
   version_scheme 1
 
+  bottle do
+    root_url "https://github.com/umpty/homebrew-tap/releases/download/fileguard-0.1.1"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur: "add40f32321001488fe0a72d9054cbe67ffef1c6be29ec58462ee80e6194d2ae"
+    sha256 cellar: :any_skip_relocation, big_sur: "2ac18b994369a7e192023a3dcb87db80b1046bede5ed8fc29de226565dfc23d6"
+  end
+
   depends_on :macos
 
   on_macos do

@@ -5,7 +5,15 @@ class Hookhold < Formula
   license "MIT"
   version_scheme 1
 
+  bottle do
+    root_url "https://github.com/umpty/homebrew-tap/releases/download/hookhold-0.1.0"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur: "daf8efd35bce50fe5ba9000e41de7e2576c5b56bd87d92fd50186786eb50af87"
+    sha256 cellar: :any_skip_relocation, big_sur: "4cf3c30956bf12efeca4659ca6981720000f7a646dcd29178390beda7551de69"
+  end
+
   on_macos do
+    depends_on macos: :ventura
+
     on_arm do
       url "https://github.com/umpty/hookhold/releases/download/v0.1.0/hookhold-v0.1.0-macos-aarch64.tar.gz"
       sha256 "7879339a185c11102da87687ebb11f7f37ef66db58b1923ed178b3892653d332"

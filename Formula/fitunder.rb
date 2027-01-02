@@ -5,6 +5,12 @@ class Fitunder < Formula
   license "MIT"
   version_scheme 1
 
+  bottle do
+    root_url "https://github.com/umpty/homebrew-tap/releases/download/fitunder-0.1.0"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur: "a475f1237a179ef77b9eb43e33eb123d2a513745ffeb6689ebd55e0e8ac921cf"
+    sha256 cellar: :any_skip_relocation, big_sur: "87c3012fc9ee427fcfada6d63b329f718f8cc8962626d77afb19027edfbe09b8"
+  end
+
   on_macos do
     on_arm do
       url "https://github.com/umpty/fitunder/releases/download/v0.1.0/fitunder-v0.1.0-macos-aarch64.tar.gz"

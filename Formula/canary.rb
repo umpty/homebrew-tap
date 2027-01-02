@@ -5,6 +5,12 @@ class Canary < Formula
   license "MIT"
   version_scheme 1
 
+  bottle do
+    root_url "https://github.com/umpty/homebrew-tap/releases/download/canary-0.1.4"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur: "3a8509434152e34e217ad42c61559b9239c267e21bbb43fdc1ad31559e5fa397"
+    sha256 cellar: :any_skip_relocation, big_sur: "40c1835ae5df81812126bacde6f3bc12e3d4cc9f721b37ffe06fe45817de307c"
+  end
+
   on_macos do
     on_arm do
       url "https://github.com/umpty/canary/releases/download/v0.1.4/canary-v0.1.4-macos-aarch64.tar.gz"

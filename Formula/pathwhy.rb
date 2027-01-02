@@ -5,6 +5,12 @@ class Pathwhy < Formula
   license "MIT"
   version_scheme 1
 
+  bottle do
+    root_url "https://github.com/umpty/homebrew-tap/releases/download/pathwhy-0.1.0"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur: "066a7664d1143ed057c4d761b0d47a453fb1f955e1f727ef4a7edabff39695dc"
+    sha256 cellar: :any_skip_relocation, big_sur: "d16f16b6ae942fc9d561769d60ec8271433e544afe8189cbbc162c401c197fcb"
+  end
+
   on_macos do
     on_arm do
       url "https://github.com/umpty/pathwhy/releases/download/v0.1.0/pathwhy-v0.1.0-macos-aarch64.tar.gz"

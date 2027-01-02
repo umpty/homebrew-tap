@@ -5,6 +5,12 @@ class Personsweep < Formula
   license "MIT"
   version_scheme 1
 
+  bottle do
+    root_url "https://github.com/umpty/homebrew-tap/releases/download/personsweep-0.1.0"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur: "b08016aa6b0b138d74b8d828d835de0d7911b81dc91d802670bbef17f1680313"
+    sha256 cellar: :any_skip_relocation, big_sur: "5b7d7fd2b27f50524e60d244edae987bc7b46d2561758bd21d41e6b5580b2c4c"
+  end
+
   on_macos do
     on_arm do
       url "https://github.com/umpty/personsweep/releases/download/v0.1.0/personsweep-v0.1.0-macos-aarch64.tar.gz"

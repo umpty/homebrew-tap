@@ -5,6 +5,12 @@ class Comesback < Formula
   license "MIT"
   version_scheme 1
 
+  bottle do
+    root_url "https://github.com/umpty/homebrew-tap/releases/download/comesback-0.1.0"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur: "06ca2bdd7a594d0221c28011e13937e589363e940809d317b9b43c2db8449d8c"
+    sha256 cellar: :any_skip_relocation, big_sur: "2ac725791cb6d12600960cbc1741ef7e087ee3fa28710d2af8321462dacfd3f8"
+  end
+
   on_macos do
     on_arm do
       url "https://github.com/umpty/comesback/releases/download/v0.1.0/comesback-v0.1.0-macos-aarch64.tar.gz"

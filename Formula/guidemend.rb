@@ -5,6 +5,12 @@ class Guidemend < Formula
   license "MIT"
   version_scheme 1
 
+  bottle do
+    root_url "https://github.com/umpty/homebrew-tap/releases/download/guidemend-0.1.0"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur: "0fc080f2098fdb16839937b60649aca4db9825ece4706d116aae7d27ed1c1736"
+    sha256 cellar: :any_skip_relocation, big_sur: "230d3c465a7e99089011353eb4c07f94679062d06c67ac2ba61d39f8ffd3e359"
+  end
+
   on_macos do
     on_arm do
       url "https://github.com/umpty/guidemend/releases/download/v0.1.0/guidemend-v0.1.0-macos-aarch64.tar.gz"

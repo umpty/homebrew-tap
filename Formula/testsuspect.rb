@@ -5,6 +5,12 @@ class Testsuspect < Formula
   license "MIT"
   version_scheme 1
 
+  bottle do
+    root_url "https://github.com/umpty/homebrew-tap/releases/download/testsuspect-0.1.0"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur: "422917a21ea3a7c0ed74f9d30261ab04ca158b3416fc810cea6915600744ba9d"
+    sha256 cellar: :any_skip_relocation, big_sur: "d174446c24e6ce9216ae18ad294015d4d86f43329c6f3c88eba5ffcc67b97a94"
+  end
+
   on_macos do
     on_arm do
       url "https://github.com/umpty/testsuspect/releases/download/v0.1.0/testsuspect-v0.1.0-macos-aarch64.tar.gz"
