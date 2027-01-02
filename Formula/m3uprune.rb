@@ -5,6 +5,12 @@ class M3uprune < Formula
   license "MIT"
   version_scheme 1
 
+  bottle do
+    root_url "https://github.com/umpty/homebrew-tap/releases/download/m3uprune-0.1.0"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur: "fcf2434d822d67f85e33e9f1a305bc66b41a65000530000e902b05bdc867b759"
+    sha256 cellar: :any_skip_relocation, big_sur: "3094698b4b6cfec3729f86bd55857109704533a2e45e2513971dc87b99a43497"
+  end
+
   on_macos do
     on_arm do
       url "https://github.com/umpty/m3uprune/releases/download/v0.1.0/m3uprune-v0.1.0-macos-aarch64.tar.gz"

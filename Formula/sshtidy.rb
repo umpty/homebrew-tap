@@ -5,6 +5,12 @@ class Sshtidy < Formula
   license "MIT"
   version_scheme 1
 
+  bottle do
+    root_url "https://github.com/umpty/homebrew-tap/releases/download/sshtidy-0.1.0"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur: "f066eeefd670ce446e5cbe3ef002ac8fd1ab4e92d4f6eea559ccdcb3d45b486a"
+    sha256 cellar: :any_skip_relocation, big_sur: "26229f2245bafdf06e8c22d8df6899de833f52359819ddff8efc277496bb4e7f"
+  end
+
   on_macos do
     on_arm do
       url "https://github.com/umpty/sshtidy/releases/download/v0.1.0/sshtidy-v0.1.0-macos-aarch64.tar.gz"

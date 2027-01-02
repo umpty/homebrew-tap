@@ -5,7 +5,15 @@ class Sendroom < Formula
   license "MIT"
   version_scheme 1
 
+  bottle do
+    root_url "https://github.com/umpty/homebrew-tap/releases/download/sendroom-0.1.0"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur: "709bcdebc8d73a69a1fbb785e7448251500e8d75f7a6aa41d7e2d1a55344ee67"
+    sha256 cellar: :any_skip_relocation, big_sur: "874b161fd3df58017dcaa0f72c6dda76f0bf4277221f1dbc9daac75904099c48"
+  end
+
   on_macos do
+    depends_on macos: :ventura
+
     on_arm do
       url "https://github.com/umpty/sendroom/releases/download/v0.1.0/sendroom-v0.1.0-macos-aarch64.tar.gz"
       sha256 "ca2d06d226b4aadcaf909acd975bff6a6a41ba8dff9242936cc0876440b72618"

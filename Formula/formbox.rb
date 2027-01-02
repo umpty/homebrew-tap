@@ -5,7 +5,15 @@ class Formbox < Formula
   license "MIT"
   version_scheme 1
 
+  bottle do
+    root_url "https://github.com/umpty/homebrew-tap/releases/download/formbox-0.1.0"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur: "a670afadd041b9220b9fa606e7620eaee6ea5180b93b0f699d1fa07c0301a03f"
+    sha256 cellar: :any_skip_relocation, big_sur: "b304cf246bc56c6acf8a6404c10d2ead52da7f48732b5452aea2c37833cd8d56"
+  end
+
   on_macos do
+    depends_on macos: :ventura
+
     on_arm do
       url "https://github.com/umpty/formbox/releases/download/v0.1.0/formbox-v0.1.0-macos-aarch64.tar.gz"
       sha256 "1caae99b3a724b6c2a8f5a8d3b4c19602dfb381acd9a57b993b34f98b5061380"

@@ -5,6 +5,12 @@ class Twinecut < Formula
   license "MIT"
   version_scheme 1
 
+  bottle do
+    root_url "https://github.com/umpty/homebrew-tap/releases/download/twinecut-0.1.0"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur: "56fa0182f5aefafc3957cb48adf8cd2e1627e6198dd1390e699733df290acfdd"
+    sha256 cellar: :any_skip_relocation, big_sur: "003d932dcc83a2f30b8f7e85dfbb5ffca5b2b97e5bed017987249f6862adf27a"
+  end
+
   on_macos do
     on_arm do
       url "https://github.com/umpty/twinecut/releases/download/v0.1.0/twinecut-v0.1.0-macos-aarch64.tar.gz"

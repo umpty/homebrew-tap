@@ -5,6 +5,12 @@ class Histsecret < Formula
   license "MIT"
   version_scheme 1
 
+  bottle do
+    root_url "https://github.com/umpty/homebrew-tap/releases/download/histsecret-0.1.0"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur: "5698d1288dac1a189879e61f9360b34bc21cdc493deaf185de1575956d2bc4fc"
+    sha256 cellar: :any_skip_relocation, big_sur: "5d6dfa421e7dcdb4ac055bec9356aae5a9da23920fe12acc37944c514abdd239"
+  end
+
   on_macos do
     on_arm do
       url "https://github.com/umpty/histsecret/releases/download/v0.1.0/histsecret-v0.1.0-macos-aarch64.tar.gz"

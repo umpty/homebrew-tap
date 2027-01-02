@@ -5,7 +5,15 @@ class Fleetnote < Formula
   license "MIT"
   version_scheme 1
 
+  bottle do
+    root_url "https://github.com/umpty/homebrew-tap/releases/download/fleetnote-0.1.0"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur: "f6ebe32d6698c424eb570ac3eb0f7f06a5548892250e1ac35a226146380c1ba7"
+    sha256 cellar: :any_skip_relocation, big_sur: "cf352ff9ae5b395eb81e13d1b745a7277df8aab7b1172e18bd5e73103ae8d303"
+  end
+
   on_macos do
+    depends_on macos: :ventura
+
     on_arm do
       url "https://github.com/umpty/fleetnote/releases/download/v0.1.0/fleetnote-v0.1.0-macos-aarch64.tar.gz"
       sha256 "c8c882d3992edf117e7509b28f6274634db9ed397fda456b6c84fd68894a6e6e"
